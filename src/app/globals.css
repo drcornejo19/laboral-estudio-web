@@ -1,0 +1,181 @@
+@import "tailwindcss";
+
+:root {
+  --violet: #211437;
+  --violet-soft: #5f3b80;
+  --gold: #cda65d;
+  --gold-dark: #9f7b35;
+  --ink: #17121f;
+  --paper: #fbfaf7;
+  --line: rgba(33, 20, 55, 0.1);
+  --font-sans: Arial, Helvetica, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+}
+
+::selection {
+  background: rgba(205, 166, 93, 0.35);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+summary:focus-visible {
+  outline: 3px solid rgba(205, 166, 93, 0.85);
+  outline-offset: 4px;
+}
+
+.font-serif-display {
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+.section-shell {
+  width: min(1180px, calc(100% - 32px));
+  margin-inline: auto;
+}
+
+.section-pad {
+  padding-block: clamp(4.5rem, 8vw, 7rem);
+}
+
+.gold-rule {
+  width: 78px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+.section-kicker {
+  color: var(--violet-soft);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+}
+
+.premium-card {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(255, 255, 255, 0.9)),
+    var(--paper);
+  box-shadow: 0 14px 38px rgba(33, 20, 55, 0.07);
+}
+
+.premium-card-hover {
+  transition:
+    transform 220ms ease,
+    border-color 220ms ease,
+    box-shadow 220ms ease,
+    background 220ms ease;
+}
+
+.premium-card-hover:hover {
+  border-color: rgba(205, 166, 93, 0.62);
+  box-shadow: 0 24px 55px rgba(33, 20, 55, 0.13);
+  transform: translateY(-4px);
+}
+
+.primary-cta,
+.secondary-cta {
+  border-radius: 6px;
+  min-height: 3.25rem;
+}
+
+.primary-cta {
+  background: linear-gradient(135deg, var(--gold), #dec17d);
+  color: var(--violet);
+  box-shadow: 0 16px 32px rgba(33, 20, 55, 0.22);
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease,
+    filter 180ms ease;
+}
+
+.primary-cta:hover {
+  filter: brightness(1.03);
+  box-shadow: 0 20px 42px rgba(33, 20, 55, 0.28);
+  transform: translateY(-1px);
+}
+
+.secondary-cta {
+  transition:
+    border-color 180ms ease,
+    color 180ms ease,
+    background 180ms ease,
+    transform 180ms ease;
+}
+
+.secondary-cta:hover {
+  transform: translateY(-1px);
+}
+
+.form-control {
+  border-radius: 6px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+.form-control:user-invalid {
+  border-color: rgba(185, 28, 28, 0.55);
+}
+
+.subtle-band {
+  background:
+    radial-gradient(circle at 8% 8%, rgba(205, 166, 93, 0.1), transparent 32%),
+    linear-gradient(180deg, #fff, var(--paper));
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  animation: fade-up 0.75s ease forwards;
+  animation-timeline: view();
+  animation-range: entry 5% cover 28%;
+}
+
+@keyframes fade-up {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes whatsapp-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.35), 0 22px 45px rgba(0, 0, 0, 0.22);
+  }
+
+  50% {
+    box-shadow: 0 0 0 10px rgba(37, 211, 102, 0), 0 24px 48px rgba(0, 0, 0, 0.25);
+  }
+}
+
+.whatsapp-float {
+  animation: whatsapp-pulse 2.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+
+  .whatsapp-float {
+    animation: none;
+  }
+}
